@@ -1,0 +1,304 @@
+USE SQLSERVERPRATICE;
+
+
+--JOINS ,PK,FK
+
+CREATE TABLE SPHOORTHY(
+StundentRollNo INT PRIMARY KEY,
+StudentName varchar(50) NOT NULL,
+StudentDiprt varchar(50),
+STDCourseID INT 
+);
+
+INSERT INTO SPHOORTHY VALUES (101, 'Ravi Kumar',     'CSE', 1001);
+INSERT INTO SPHOORTHY VALUES (102, 'Suresh Reddy',  'ECE', 1002);
+INSERT INTO SPHOORTHY VALUES (103, 'Anitha Sharma', 'EEE', 1003);
+INSERT INTO SPHOORTHY VALUES (104, 'Rahul Verma',   'MECH',1004);
+INSERT INTO SPHOORTHY VALUES (105, 'Priya Singh',   'CSE', 1005);
+INSERT INTO SPHOORTHY VALUES (106, 'Akhil Rao',     'CIVIL',1006);
+INSERT INTO SPHOORTHY VALUES (107, 'Sneha Patil',   'ECE', 1007);
+INSERT INTO SPHOORTHY VALUES (108, 'Karthik Nayak', 'EEE', 1008);
+INSERT INTO SPHOORTHY VALUES (109, 'Neha Gupta',    'CSE', 1009);
+INSERT INTO SPHOORTHY VALUES (110, 'Vikram Joshi',  'MECH',10010);
+
+DROP TABLE SPHOORTHY;
+
+ALTER TABLE SPHOORTHY ADD CONSTRAINT UNIQUEKEY UNIQUE(STDCourseID);
+SELECT * FROM SPHOORTHY;
+
+
+CREATE TABLE JOBMELA(
+JobRole varchar(50) DEFAULT 'SOFTWARE',
+JobDesti varchar(50) ,
+StdAge INT NOT NULL CHECK(StdAge>18),
+STDCourseID INT ,
+   FOREIGN KEY(STDCourseID) REFERENCES SPHOORTHY(STDCourseID)
+);
+
+ CREATE CLUSTERED INDEX STD_Table_IDX
+ ON JOBMELA(STDCourseID);                                   ---------------------CLUSTED INDEX ---------------
+
+INSERT INTO JOBMELA VALUES ('DEV', 'Developer', 22, 1001);
+INSERT INTO JOBMELA VALUES ('BACKEND', 'Tester', 23, 1002);
+INSERT INTO JOBMELA VALUES ('HARDWARE', 'Technician', 25, 1003);
+INSERT INTO JOBMELA VALUES ('MICROPROC', 'Backend Dev', 24, 1004);
+INSERT INTO JOBMELA VALUES ('ENGINE', 'Frontend Dev', 21, 1005);
+-- Using DEFAULT JobRole
+INSERT INTO JOBMELA (JobDesti, StdAge, STDCourseID)
+VALUES ('Data Analyst', 26, 1006);
+INSERT INTO JOBMELA (JobDesti, StdAge, STDCourseID)
+VALUES ('System Engineer', 27, 1007);
+INSERT INTO JOBMELA VALUES ('NETWORK', 'Network Admin', 28, 1008);
+INSERT INTO JOBMELA VALUES ('SOFTWARE', 'Cloud Engineer', 24, 1009);
+INSERT INTO JOBMELA VALUES ('AI', 'ML Engineer', 29, 1011);------------------E COLUMN ADD KADU NDUKU ANTE SPHOORTHHY TABLE LO STDcourseId lo e num ledhu kabati
+
+
+ALTER TABLE JOBMELA  ---------------ADD NEW COLUMN FOR EXISTING TABLE(FOR CHANGE DATATYPE IN COLUMN WE USE 'COLUMN')
+ADD   SALARY INT ; 
+
+UPDATE JOBMELA SET SALARY=200 WHERE STDCourseID=1001;
+UPDATE JOBMELA SET SALARY=6700 WHERE STDCourseID=1002;
+UPDATE JOBMELA SET SALARY=2900 WHERE STDCourseID=1003;
+UPDATE JOBMELA SET SALARY=670 WHERE STDCourseID=1004;
+UPDATE JOBMELA SET SALARY=2900 WHERE STDCourseID=1005;
+UPDATE JOBMELA SET SALARY=73500 WHERE STDCourseID=1006;
+UPDATE JOBMELA SET SALARY=2000 WHERE STDCourseID=1007;
+UPDATE JOBMELA SET SALARY=9500 WHERE STDCourseID=1008;
+UPDATE JOBMELA SET SALARY=67800 WHERE STDCourseID=1009;
+
+SELECT S.StudentName, J.SALARY ,J.JobRole
+FROM SPHOORTHY S
+JOIN JOBMELA J ON S.STDCourseID =J.STDCourseID--ORDER BY
+ORDER BY SALARY;
+
+
+
+SELECT MIN(SALARY) as MONEYS,JobDesti  FROM JOBMELA
+WHERE SALARY>2000
+GROUP BY SALARY,JobDesti
+ORDER BY SALARY    --------------------------------------------------group by
+
+UPDATE JOBMELA SET JobDesti='Tester' WHERE STDCourseID=1001;
+
+SELECT * FROM SPHOORTHY;
+SELECT * FROM JOBMELA;
+
+SELECT JobDesti,COUNT(JobRole) AS ROLESEXIST,SUM(SALARY) as MONEYS  FROM JOBMELA
+GROUP BY JobDesti
+HAVING COUNT(JobRole)=2;
+
+   --group by
+
+
+------------RIGHT JOIN-
+SELECT S.StudentName,S.StudentDiprt,J.JobRole ,J.StdAge,COUNT(J.JobRole) as numofcount
+FROM  JOBMELA J
+RIGHT JOIN SPHOORTHY S ON J.STDCourseID = S.STDCourseID
+GROUP BY StudentName,JobRole,StudentDiprt,StdAge;
+
+--LEFT JOIN-----------
+SELECT S.StudentName,S.StudentDiprt,J.JobRole ,J.StdAge
+FROM  JOBMELA J
+LEFT JOIN SPHOORTHY S ON J.STDCourseID = S.STDCourseID;
+
+--INNER JOIN-------------
+SELECT  * FROM SPHOORTHY S INNER JOIN  JOBMELA J ON S.STDCourseID=J.STDCourseID;
+ 
+ --FULL OUTER JOIN----------------------
+ SELECT  * FROM SPHOORTHY S FULL OUTER JOIN  JOBMELA J ON S.STDCourseID=J.STDCourseID;
+  SELECT  * FROM JOBMELA J FULL OUTER JOIN  SPHOORTHY S ON J.STDCourseID=S.STDCourseID;
+
+  --	IN	BUILT-----------------------
+  SELECT CEILING(1.33);
+  SELECT FLOOR(1.23);
+  SELECT LEN('RAJU');
+
+  SELECT DATENAME(YEAR,GETDATE()) AS YEARS
+    SELECT DATENAME(MONTH,GETDATE()) AS MONTHS
+      SELECT DATENAME(DAYOFYEAR,GETDATE()) AS DAYOFTHEYEAR
+        SELECT DATENAME(WEEKDAY,GETDATE()) AS WEEKS
+
+SELECT LEFT('RAJU ATHINARAPU',CHARINDEX(' ','RAJU ATHINARAPU'));
+
+--first n last name from full name-------------
+SELECT StudentName,LEFT(StudentName,CHARINDEX(' ',StudentName))  FROM SPHOORTHY;
+SELECT StudentName,RIGHT(StudentName,LEN(StudentName)-CHARINDEX(' ',StudentName)) FROM SPHOORTHY;
+
+
+------CONDITIONAL STATMENT------------
+ CREATE TABLE Students(
+ STD_ID int PRIMARY KEY,
+ STD_Name VARCHAR(40) NOT NULL,
+ STD_Marks int );
+
+ CREATE VIEW STD_TABLE_VIEW
+ AS
+ SELECT STD_ID,STD_Name,STD_Marks FROM Students;           -------------------------CREATING VIEWS---------
+
+ SELECT* FROM STD_TABLE_VIEW;                             -------------------CALLING VIEWS--------
+
+
+ INSERT INTO Students (STD_ID, STD_Name, STD_Marks) VALUES
+(1, 'Raju', 92),
+(2, 'Shiva', 85),
+(3, 'Anil', 74),
+(4, 'Kiran', 66),
+(5, 'Suresh', 58),
+(6, 'Vijay', 81),
+(7, 'Mahesh', 47),
+(8, 'Ramesh', 69),
+(9, 'Prasad', 90),
+(10, 'Naveen', 35);
+
+SELECT STD_ID,STD_Name,STD_Marks, 
+CASE
+WHEN STD_Marks>=90 THEN 'A'
+WHEN STD_Marks>=70 THEN 'B'
+WHEN STD_Marks>=50 THEN 'C' -------------------------------------------------------------CREATES CONDITIONS USING ""CASE N WHEN""---------
+ELSE 'FAIL'
+END AS GRADES
+FROM Students
+
+--CASE---
+SELECT * FROM Students
+ORDER BY 
+CASE
+WHEN STD_Name='Raju' THEN 1
+WHEN STD_Name='Kiran' THEN 2 --STAYS TOP
+ELSE 3
+END 
+
+
+SELECT * FROM Students
+ 
+
+
+ --IF ELSE--
+ DECLARE @CHECK INT ='95'
+
+ IF @CHECK>90
+ BEGIN
+ PRINT 'TOPPER'
+ END
+ ELSE IF @CHECK<40
+ BEGIN
+ PRINT 'FAILED AGAIN'
+ END  
+  
+
+  
+  -------------------------------------STORED PROCEDURE----------
+  CREATE TABLE MarksReport(
+  Studnet_ID INT ,
+  Student_Name VARCHAR(50),
+   Student_Marks Int
+   );
+
+   CREATE NONCLUSTERED INDEX IDX_Student_Marks ON MarksReport(Student_Marks);------------------------nonclustered index
+   SELECT * FROM MarksReport WHERE Student_Marks>69;
+
+
+
+
+
+
+INSERT INTO MarksReport (Studnet_ID, Student_Name, Student_Marks) VALUES
+(101, 'Ravi Kumar', 95),
+(102, 'Suresh Reddy', 88),
+(103, 'Anil Sharma', 72),
+(104, 'Kiran Patel', 66),
+(105, 'Mahesh Rao', 59),
+(106, 'Vijay Singh', 81),
+(107, 'Ramesh Naik', 45),
+(108, 'Prasad Verma', 34),
+(109, 'Naveen Gupta', 90),
+(110, 'Arjun Mehta', 78);
+
+ALTER  PROCEDURE STD_CHECKING(     -----i-------------------nstead of CREATE Use ALTER to update the SP ---
+@Action VARCHAR(20),
+@Studnet_ID INT=NULL,
+@Student_Name VARCHAR(20)=NULL,
+@Student_Marks INT = NULL
+)
+AS 
+BEGIN
+IF @Action='SELECT'
+BEGIN
+SELECT * FROM MarksReport ;
+END
+
+ELSE IF  @Action='UPDATE'
+BEGIN
+UPDATE MarksReport SET  Student_Name=@Student_Name,Student_Marks=@Student_Marks WHERE Studnet_ID=@Studnet_ID;
+END
+
+ELSE IF @Action='DELETE'
+BEGIN
+DELETE   FROM MarksReport WHERE Studnet_ID=@Studnet_ID;
+END
+
+ELSE IF @Action='ADD'
+BEGIN TRY
+INSERT INTO MarksReport ( Studnet_ID , Student_Name , Student_Marks ) VALUES(@Studnet_ID,@Student_Name,@Student_Marks);-------EXCEPTION HANDLING OR ERROR HANDLING
+END TRY
+
+BEGIN CATCH
+ PRINT'GOT ERROR IN THE INSETION bLOCK'              ------------TRY AND CATCH---------
+ PRINT ERROR_MESSAGE()
+ PRINT ERROR_NUMBER()
+ PRINT ERROR_STATE()
+
+END CATCH
+
+ELSE IF @Action='GRADE'
+BEGIN
+DECLARE @MARKS INT
+
+ SELECT @MARKS=Student_Marks FROM MarksReport
+ WHERE Studnet_ID=@Studnet_ID
+
+ IF @MARKS>30
+ PRINT'PASS'
+ ELSE 
+ PRINT'FAIL'
+END
+
+
+ELSE
+BEGIN
+PRINT 'INVALID ENTER'
+END
+
+END;
+
+----------------------------------------------------CALLING THE sp BY PARAMETERS-------------
+EXEC STD_CHECKING 'SELECT';
+EXEC STD_CHECKING
+    @Action = 'UPDATE',
+    @Studnet_ID = 102,
+    @Student_Name = 'BHAVANA',
+    @Student_Marks = 99;
+EXEC STD_CHECKING 'DELETE',101;
+EXEC STD_CHECKING'ADD',69,'MOUNI',96;
+
+EXEC STD_CHECKING 'GRADE',102
+
+
+
+
+
+
+
+
+
+
+----------------------------LOOPING ------------------CONCAT-------
+DECLARE @COUNT INT =10;
+BEGIN
+ WHILE @COUNT<>0
+    BEGIN
+        PRINT CONCAT('THE COUNT IS  ',@COUNT);
+        SET @COUNT=@COUNT-1;
+    END
+END
+
