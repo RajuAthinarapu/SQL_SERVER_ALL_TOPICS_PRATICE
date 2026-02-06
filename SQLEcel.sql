@@ -7,4 +7,34 @@ CREATE TABLE Employees (
     JoinDate DATE
 );
 
-SELECT * FROM Sheet1$;
+
+
+
+
+
+CREATE TABLE CHECKING_DAY2 (
+    EmpID INT,
+    EmpName VARCHAR(50),
+    Department VARCHAR(30),
+    Salary INT,
+    ManagerID INT NULL,
+    JoinDate DATE
+);
+select*from CHECKING_DAY2
+
+SELECT* INTO NEWTABLE FROM CHECKING_DAY2;
+SELECT * FROM NEWTABLE;
+
+
+INSERT INTO NEWTABLE (EmpID,EmpName) SELECT EmpID,EmpName FROM CHECKING_DAY2
+
+CREATE TABLE CHECKING_DAY3 (
+    EmpID INT IDENTITY(1,1) PRIMARY KEY ,
+    EmpName VARCHAR(50),
+    Department VARCHAR(30),
+    Salary INT,
+    ManagerID INT NULL,
+    JoinDate DATE
+);
+select*from CHECKING_DAY3
+INSERT * INTO CHECKING_DAY3 (EmpName,Salary) SELECT EmpName,Salary FROM CHECKING_DAY2

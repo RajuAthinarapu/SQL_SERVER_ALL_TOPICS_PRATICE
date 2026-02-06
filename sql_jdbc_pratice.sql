@@ -1,0 +1,22 @@
+CREATE TABLE EMPLOYEEtable(
+id INT PRIMARY KEY,
+name VARCHAR(20),
+DOB VARCHAR(20),
+Email VARCHAR(20)
+);
+
+SELECT* FROM EMPLOYEtable;
+
+DROP TABLE EMPLOYEtable;
+
+
+CREATE TABLE EMPLOYEtable(
+id INT PRIMARY KEY,
+name VARCHAR(20),
+salary int,
+dept VARCHAR(20)
+);
+
+INSERT INTO EMPLOYEtable (id,name,salary,dept) VALUES(1,'RAJU',30000,'STD');
+INSERT INTO EMPLOYEtable (id,name,salary,dept) VALUES(99,'22n81a66c4',55000,'HR');
+select*from EMPLOYEtable;
